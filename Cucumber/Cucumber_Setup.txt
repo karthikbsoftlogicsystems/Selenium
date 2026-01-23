@@ -1,0 +1,27 @@
+Dependencies for Cucumber:
+-----------------------
+cucumber-java
+cucumber-core
+junit5 junit platform
+cucumber-testng
+
+selenium-java
+org.testng
+-----------------------
+Create Maven Project
+Add cucumber dependencies in pom.xml
+Right click on the project and create New Folder name it as "Feature"
+Inside the "Feature" folder create a new file with extension ".feature" eg: login.feature
+
+login.feature:
+--------------
+Feature: User Login
+   Scenario: Successful login with valid credentials
+    Given the user is on the login page
+    When the user enters "username" and "password" 
+    And clicks the Login button
+    Then the user should be redirected to Products page
+
+
+
+
