@@ -1,0 +1,74 @@
+Logging:
+--------
+When debugging, it’s often helpful to log the values of variables or exceptions in Java to understand the state of the application at a particular point in time.
+
+************************************************************************************
+
+import java.util.logging.Logger;
+
+final Logger refname = Logger.getLogger(<classname>.class.getName());
+ try {
+	FileHandler fileHandler = new FileHandler(<path to file>, true);
+	fileHandler.setFormatter(new SimpleFormatter());
+	logger.addHandler(fileHandler);
+      } catch (Exception e) {
+	 logger.severe("Failed to set up file handler for logging");
+   }
+  
+-----------------------------------------
+logger.config("This is a configuration message");
+logger.info("This is an info message");
+logger.warning("This is a warning message");
+logger.severe("This is a severe error message");
+---------------------------------------------------------
+
+Managing Log Files:
+-------------------
+new FileHandler("<filename>.log", <maxFileSize>, <numFiles>)
+
+Eg:
+FileHandler fileHandler = new FileHandler("application.log", 1024 * 1024, 10, true); // 1MB file size, 10 files
+
+*******************************************************************************************
+
+
+package practice;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.logging.Logger;
+import java.util.logging.FileHandler;
+import java.util.logging.SimpleFormatter;
+
+public class Alerthandle {
+		 	 
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		final Logger logger = Logger.getLogger(Alerthandle.class.getName());
+		 try {
+	            FileHandler fileHandler = new FileHandler("application.log", true);
+	            fileHandler.setFormatter(new SimpleFormatter());
+	            logger.addHandler(fileHandler);
+	        } catch (Exception e) {
+	            logger.severe("Failed to set up file handler for logging");
+	        }
+		String website = "https://www.qa-practice.com/elements/alert/alert";
+	     WebDriver driver = new ChromeDriver();
+	     driver.get(website);
+	     driver.findElement(By.xpath("//a[contains(text(),'Confirm')]")).click();
+	     driver.findElement(By.className("a-button")).click();
+	     logger.info("Button clicked");
+	     Alert popup = driver.switchTo().alert();
+	     logger.info("Switching to alert");
+	     String alertmsg = popup.getText();
+	     System.out.println(alertmsg);
+	     Thread.sleep(2000);
+	     popup.dismiss();
+	     logger.info("Popup Dismissed");
+	     driver.close();
+	     
+	}
+
+}
